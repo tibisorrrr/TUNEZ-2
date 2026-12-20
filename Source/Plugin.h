@@ -1,5 +1,7 @@
 #pragma once
 #include "Dsp.h"
+#include <atomic>
+#include <memory>
 
 class TunezProcessor : public juce::AudioProcessor
 {

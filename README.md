@@ -25,6 +25,8 @@ The time effect uses overlapping delay windows for live halftime-style playback.
 
 The repository contains source code and a build workflow. The VST3 is produced by the GitHub build. GitHub may require you to enable Actions in the repository.
 
+The repository root must contain `CMakeLists.txt` and the `Source` folder. Upload the extracted files, including `.github/workflows/build.yml`. If you already created `.github/workflows/main.yml` for the same build, keep just one build workflow. The included workflow checks for missing files before building.
+
 ## Local Windows build
 
 With CMake 3.22 or newer and Visual Studio C++ desktop build tools installed, run:
