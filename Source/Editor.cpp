@@ -5,8 +5,8 @@ namespace
 const juce::Colour ink (0xff202842), paper (0xffffe8b6), cream (0xfffff3d4);
 const juce::Colour teal (0xff51c7ba), coral (0xfff47d68), gold (0xfff2bd52), blue (0xff80addd);
 
-void text (juce::Graphics& g, const juce::String& s, float size, juce::Colour colour,
-           juce::Rectangle<float> area, juce::Justification align = juce::Justification::centred)
+void drawText (juce::Graphics& g, const juce::String& s, float size, juce::Colour colour,
+               juce::Rectangle<float> area, juce::Justification align = juce::Justification::centred)
 {
     g.setColour (colour);
     g.setFont (juce::Font (juce::FontOptions (size, juce::Font::bold)));
@@ -46,7 +46,7 @@ void TunezKnob::paint (juce::Graphics& g)
 {
     g.addTransform (juce::AffineTransform::scale ((float) getWidth()/180.0f, (float) getHeight()/224.0f));
     const float cx = 90, cy = 93;
-    text (g, title, 21, ink, { 0, 0, 180, 27 });
+    drawText (g, title, 21, ink, { 0, 0, 180, 27 });
     const float start = -2.35f, end = 2.35f;
     for (int i = 0; i <= 20; ++i)
     {
@@ -65,8 +65,8 @@ void TunezKnob::paint (juce::Graphics& g)
     g.drawLine (cx+std::sin(a)*15, cy-2-std::cos(a)*15,
                 cx+std::sin(a)*32, cy-2-std::cos(a)*32, 5.0f);
     disc (g, cx, cy-2, 4, accent);
-    text (g, juce::String (juce::roundToInt (getValue()*100.0)) + "%", 17, ink, { 0, 159, 180, 24 });
-    text (g, description, 13, ink, { 0, 187, 180, 28 });
+    drawText (g, juce::String (juce::roundToInt (getValue()*100.0)) + "%", 17, ink, { 0, 159, 180, 24 });
+    drawText (g, description, 13, ink, { 0, 187, 180, 28 });
 }
 
 void RandomButton::paintButton (juce::Graphics& g, bool, bool)
@@ -78,7 +78,7 @@ void RandomButton::paintButton (juce::Graphics& g, bool, bool)
     g.fillRoundedRectangle (r.reduced (1), 13);
     g.setColour (ink);
     g.drawRoundedRectangle (r.reduced (1), 13, 2.5f);
-    text (g, "RANDOMIZE", (float) getHeight() * 0.42f, ink, r);
+    drawText (g, "RANDOMIZE", (float) getHeight() * 0.42f, ink, r);
 }
 
 TunezEditor::TunezEditor (TunezProcessor& p) : AudioProcessorEditor (p), proc (p)
@@ -124,8 +124,8 @@ void TunezEditor::paint (juce::Graphics& g)
     g.fillRoundedRectangle (26, 26, 828, 160, 12);
     g.setColour (ink);
     g.drawRoundedRectangle (26, 26, 828, 160, 12, 3);
-    text (g, "TUNEZ 2", 68, ink, { 53, 38, 390, 85 }, juce::Justification::centredLeft);
-    text (g, "TIME & SPACE EFFECTS", 18, ink, { 58, 123, 350, 29 }, juce::Justification::centredLeft);
+    drawText (g, "TUNEZ 2", 68, ink, { 53, 38, 390, 85 }, juce::Justification::centredLeft);
+    drawText (g, "TIME & SPACE EFFECTS", 18, ink, { 58, 123, 350, 29 }, juce::Justification::centredLeft);
     star (g, 464, 58, 16, cream);
     star (g, 490, 137, 11, gold);
     star (g, 777, 60, 16, cream);
@@ -155,6 +155,6 @@ void TunezEditor::paint (juce::Graphics& g)
         g.drawLine (250.0f+i*195.0f, 220, 250.0f+i*195.0f, 407, 1.5f);
     g.setColour (ink);
     g.drawLine (34, 438, 846, 438, 2);
-    text (g, "STEREO FX", 14, ink, { 42, 460, 160, 35 }, juce::Justification::centredLeft);
-    text (g, "TEMPO SYNC", 14, ink, { 677, 460, 160, 35 }, juce::Justification::centredRight);
+    drawText (g, "STEREO FX", 14, ink, { 42, 460, 160, 35 }, juce::Justification::centredLeft);
+    drawText (g, "TEMPO SYNC", 14, ink, { 677, 460, 160, 35 }, juce::Justification::centredRight);
 }
